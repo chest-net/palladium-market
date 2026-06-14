@@ -72,7 +72,14 @@
             <span id="navBalance" class="font-700 tabular-nums">0</span>
           </button>
           <button id="topupBtn" class="btn-ghost hidden sm:inline-flex">Пополнить</button>
-          <a href="#cases" class="btn-primary text-sm">Открыть кейс</a>
+          <button id="authBtn" class="btn-primary text-sm">Войти</button>
+          <div id="userMenu" class="hidden items-center gap-2">
+            <button id="userChip" class="balance-chip" title="Личный кабинет">
+              <span id="userAva" class="user-ava"></span>
+              <span id="userName" class="font-700 max-w-[90px] truncate"></span>
+            </button>
+            <button id="logoutBtn" class="btn-ghost" title="Выйти">Выход</button>
+          </div>
         </div>
       </nav>
     </div>
@@ -135,8 +142,8 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="step-card">
           <span class="step-num">01</span>
-          <h3 class="step-title">Пополни баланс</h3>
-          <p class="step-text">Закинь сумму удобным способом — она сразу появится в кабинете.</p>
+          <h3 class="step-title">Создай аккаунт</h3>
+          <p class="step-text">Зарегистрируйся, получи бонус и пополни баланс в R$ — он сразу появится в кабинете.</p>
         </div>
         <div class="step-card">
           <span class="step-num">02</span>
@@ -193,6 +200,7 @@
         <!-- balance card -->
         <div class="glass-strong rounded-3xl p-7 relative overflow-hidden">
           <div class="absolute -top-16 -right-16 h-44 w-44 rounded-full bg-emerald-400/20 blur-3xl"></div>
+          <p id="profUser" class="text-emerald-300 font-700 text-sm mb-1">Гость</p>
           <p class="text-emerald-100/60 text-sm">Текущий баланс</p>
           <div class="mt-2 flex items-center gap-3">
             <span class="robux-icon robux-icon--lg"></span>
@@ -341,6 +349,7 @@
           <span class="robux-icon robux-icon--lg"></span>
           <span id="resultAmount" class="font-display text-5xl font-800 text-gradient tabular-nums">0</span>
         </div>
+        <p id="resultNet" class="text-sm mt-2 font-600"></p>
       </div>
 
       <div class="mt-6 flex gap-3">
@@ -357,6 +366,41 @@
       <h3 class="font-display text-xl font-800 text-center">Пополнить баланс</h3>
       <p class="text-center text-emerald-100/50 text-sm mt-1 mb-5">Выберите пакет Robux (демо — зачисляется сразу).</p>
       <div id="topupOptions" class="grid grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ====================== AUTH MODAL ====================== -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md">
+      <button id="closeAuth" class="modal-close" aria-label="Закрыть">✕</button>
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <span class="logo-mark"></span>
+        <h3 class="font-display text-xl font-800 text-center">Аккаунт</h3>
+      </div>
+      <p class="text-center text-emerald-100/50 text-sm mb-5">Войдите или создайте аккаунт для открытия кейсов.</p>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab is-active" type="button">Вход</button>
+        <button id="tabRegister" class="auth-tab" type="button">Регистрация</button>
+      </div>
+
+      <form id="authForm" class="space-y-4 mt-5">
+        <div>
+          <label class="field-label" for="aUser">Логин</label>
+          <input id="aUser" type="text" required class="field-input" placeholder="ваш логин" autocomplete="username" />
+        </div>
+        <div>
+          <label class="field-label" for="aPass">Пароль</label>
+          <input id="aPass" type="password" required class="field-input" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div id="nickField" class="hidden">
+          <label class="field-label" for="aNick">Ник в Roblox (необязательно)</label>
+          <input id="aNick" type="text" class="field-input" placeholder="ProGamer2010" />
+        </div>
+        <button type="submit" id="authSubmit" class="btn-primary w-full py-3.5 text-base">Войти</button>
+        <p id="authMsg" class="text-sm text-center hidden"></p>
+      </form>
+      <p class="text-center text-emerald-100/40 text-xs mt-4">Демо-аккаунт. Данные хранятся локально в браузере.</p>
     </div>
   </div>
 
